@@ -6,7 +6,7 @@ The official website for the Society of Software Developers at the University of
 - **Framework**: Next.js 14 (App Router)
 - **Styling**: Tailwind CSS
 - **Animations**: GSAP (ScrollTrigger)
-- **Deployment**: Vercel
+- **Hosting**: GitHub Pages (ufssd.org)
 
 ## Development Guide
 
@@ -35,9 +35,18 @@ The official website for the Society of Software Developers at the University of
 - To prevent SSR issues and memory leaks, all animation initializations must be contained within a `gsap.context()` inside a `useEffect` hook.
 - Scroll-triggered effects are configured via the `ScrollTrigger` plugin.
 
-### 4. Deployment Configuration
-- **Automatic Deployment**: Pushes to the `main` branch trigger automatic builds on Vercel.
-- **Build Rules**: `next.config.js` is currently configured to ignore ESLint and TypeScript errors during the production build phase (`ignoreDuringBuilds: true`). This was implemented to allow rapid deployment. Future maintainers wishing to enforce strict typing should revert these settings.
+### 4. Publishing the Site
+Merging a pull request does **not** change ufssd.org. Publishing is a separate step, so the Web Director can check a release first.
+
+1. Merge the approved pull request into `master`.
+2. Open the **Actions** tab, choose **Build and publish**, and click **Run workflow** on `master`.
+3. When it finishes, check ufssd.org on a computer and a phone.
+
+**If a release breaks the site:** revert the pull request on GitHub, merge the revert, then run **Build and publish** again.
+
+- Every pull request gets a test build. Do not merge if it fails.
+- `next.config.js` uses `output: 'export'` because GitHub Pages can only serve plain files. Features that need a server (API routes, server actions, Next.js image resizing) will not work.
+- ESLint and TypeScript errors do not stop `npm run build`. The test build runs the TypeScript check separately.
 
 ### 5. Static Assets
 - All images are hosted locally in `public/Photos/`. 
